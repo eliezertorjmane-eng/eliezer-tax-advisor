@@ -6,7 +6,7 @@ export type Locale = (typeof locales)[number];
 export type PageKey = "home" | "services" | "about" | "faq" | "contact";
 
 export const defaultLocale: Locale = "fr";
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://eliezertax.com").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.eliezertax.com").replace(/\/$/, "");
 
 export const localeLabels: Record<Locale, string> = {
   fr: "FR",
@@ -906,6 +906,14 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
   const dictionary = getDictionary(locale);
   const labels = dictionary.nav;
   const pageTitle = page === "home" ? dictionary.meta.title : `${labels[page]} | ${dictionary.common.brand}`;
+  const descriptions: Record<PageKey, string> = {
+    home: dictionary.meta.description,
+    services: dictionary.services.lead,
+    about: dictionary.about.lead,
+    faq: dictionary.faq.lead,
+    contact: dictionary.contactPage.lead
+  };
+  const description = descriptions[page];
   const url = getPageUrl(locale, page);
   const languages = {
     fr: getPageUrl("fr", page),
@@ -915,7 +923,7 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
 
   return {
     title: pageTitle,
-    description: dictionary.meta.description,
+    description,
     keywords: [...dictionary.meta.keywords],
     alternates: {
       canonical: url,
@@ -923,7 +931,7 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
     },
     openGraph: {
       title: pageTitle,
-      description: dictionary.meta.description,
+      description,
       siteName: dictionary.meta.siteName,
       locale: ogLocales[locale],
       type: "website",
@@ -940,7 +948,7 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
-      description: dictionary.meta.description,
+      description,
       images: [`${siteUrl}/logo.png`]
     }
   };
