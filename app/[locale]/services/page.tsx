@@ -7,7 +7,6 @@ import { SectionHeader } from "@/components/SectionHeader";
 import {
   getCalculatorsPath,
   getDictionary,
-  getLocalizedPath,
   getWhatsAppHref,
   isLocale,
   locales,
@@ -184,12 +183,14 @@ export default async function ServicesPage({ params }: PageProps) {
                 <h2 className="text-2xl font-semibold text-ink">{services.promiseTitle}</h2>
                 <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{services.promise}</p>
               </div>
-              <Link
-                href={getLocalizedPath(locale, "contact")}
+              <a
+                href={getWhatsAppHref()}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full blue-gradient px-6 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
               >
                 {dictionary.common.contactCta} <ArrowRight size={18} aria-hidden />
-              </Link>
+              </a>
               <Link
                 href={getCalculatorsPath(locale)}
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-paper px-6 text-sm font-semibold text-teal transition hover:border-sky hover:bg-mint"
