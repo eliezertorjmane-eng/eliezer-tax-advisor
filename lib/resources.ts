@@ -123,7 +123,7 @@ export const frenchResourcePages: FrenchResourcePage[] = [
     metaDescription:
       "Vous pensez avoir droit à un remboursement d’impôt / Ehzer Mass en Israël ? Faites vérifier votre situation : changement d’employeur, année partielle, plusieurs revenus, olé hadash, crédits non utilisés.",
     lead:
-      "Faites vérifier votre Ehzer Mass en Israël. Une analyse peut révéler une opportunité de remboursement, sans promesse automatique.",
+      "Salarié en Israël, vous payez de l’impôt sur votre salaire ? Vous avez peut-être droit à un ehzer mass (החזר מס), un remboursement d’impôt. Vérification gratuite, en français et sans engagement, sans promesse automatique de résultat.",
     sections: [
       {
         title: "Que signifie Ehzer Mass (החזר מס) ?",
@@ -133,15 +133,25 @@ export const frenchResourcePages: FrenchResourcePage[] = [
         ]
       },
       {
-        title: "Qui devrait vérifier sa situation ?",
+        title: "Des remboursements réels en 2026",
+        paragraphs: [
+          "En 2026, plus de 350 000 ₪ de ehzer mass ont été remboursés à mes clients, pour 38 remboursements. Un remboursement sur deux dépassait 5 613 ₪.",
+          "Ce sont des résultats passés, donnés à titre d’exemple : ils ne garantissent ni un remboursement, ni un montant pour votre situation. Chaque dossier dépend de l’impôt prélevé, des points de crédit et des documents, année par année."
+        ]
+      },
+      {
+        title: "Dans quelles situations vérifier ?",
+        paragraphs: [
+          "Par exemple, si sur les dernières années vous avez connu l’une des situations ci-dessous. La condition de base : avoir eu de l’impôt prélevé sur votre salaire en Israël. Sans impôt prélevé, il n’y a en principe rien à récupérer, et je vous le dirai franchement avant tout dossier."
+        ],
         bullets: [
-          "Salarié ayant changé d’employeur.",
-          "Personne ayant travaillé seulement une partie de l’année.",
-          "Personne ayant plusieurs employeurs ou revenus.",
-          "Olé hadash.",
-          "Personne ayant des נקודות זיכוי non utilisées.",
-          "Personne ayant payé de l’impôt et souhaitant vérifier les années précédentes.",
-          "Personne ayant eu des changements familiaux ou administratifs."
+          "Deux employeurs la même année, ou un changement d’employeur.",
+          "Une année travaillée partiellement : arrivée ou départ en cours d’année, période sans emploi.",
+          "Un congé maternité ou un congé sans solde.",
+          "Une alyah récente, avec des points de crédit d’olé (נקודות זיכוי) peut-être non appliqués par votre employeur.",
+          "Un changement de situation familiale ou de lieu de résidence.",
+          "Des revenus complémentaires à côté du salaire.",
+          "…et bien d’autres situations : la liste n’est pas exhaustive, c’est l’ensemble de vos documents, année par année, qui permet de trancher."
         ]
       },
       {
@@ -157,14 +167,29 @@ export const frenchResourcePages: FrenchResourcePage[] = [
         ]
       },
       {
-        title: "Comment Eliezer vous aide",
+        title: "Comment ça se passe ?",
         bullets: [
-          "Comprendre la situation.",
-          "Organiser les documents.",
-          "Vérifier les années pertinentes.",
-          "Préparer la demande.",
-          "Suivre les étapes.",
-          "Expliquer le résultat."
+          "1. Vous m’écrivez sur WhatsApp : deux questions rapides pour vérifier si ça vaut le coup.",
+          "2. Vous m’envoyez vos tofes 106, un par employeur et par année concernée. Si vous ne les avez plus, je vous explique comment les récupérer.",
+          "3. Je vérifie gratuitement, année par année, et je vous dis s’il y a un remboursement à demander, et pour quelles années.",
+          "4. Si ça vaut le coup, je prépare et je dépose la demande pour vous, et je suis le dossier jusqu’au remboursement.",
+          "Aucun montant ne peut être promis avant l’examen de vos documents : tout dépend de l’impôt prélevé, de vos points de crédit et de votre situation chaque année."
+        ]
+      },
+      {
+        title: "Combien ça coûte ?",
+        paragraphs: [
+          "Tu gagnes, je gagne. Tu ne gagnes pas, tu ne paies pas.",
+          "La vérification est gratuite et sans engagement. Si vous êtes remboursé, les honoraires sont de 15 % + TVA du montant remboursé. Exemple concret : 5 000 ₪ remboursés = 885 ₪ d’honoraires TTC (15 % + TVA), il vous reste 4 115 ₪.",
+          "Aucun frais d’ouverture, aucun minimum. Et si aucun remboursement n’est obtenu, vous ne payez rien."
+        ]
+      },
+      {
+        title: "« Je peux le faire moi-même gratuitement, non ? »",
+        paragraphs: [
+          "Oui, et c’est important de le savoir : la demande de ehzer mass peut être déposée gratuitement en ligne sur le site officiel gov.il, avec le formulaire 135. Pour une situation simple, une seule année et un seul employeur, c’est tout à fait faisable soi-même.",
+          "Là où un conseiller fiscal fait la différence : plusieurs années et plusieurs employeurs se vérifient séparément, avec leurs propres points de crédit — une erreur ou un oubli sur une année, c’est un remboursement perdu ou retardé. Les points de crédit non appliqués (olé hadash, enfants, diplômes, résidence en zone prioritaire) ne se voient pas toujours au premier coup d’œil. Les situations particulières — travail en partie à l’étranger, revenus de France, année d’alyah, changement de statut — sont souvent les dossiers où les montants sont les plus importants, et les plus faciles à rater seul. Et si l’administration demande des justificatifs complémentaires, je réponds et je complète le dossier.",
+          "Vous préférez le faire vous-même ? Faites-le, en toute connaissance de cause. Vous préférez ne pas toucher à l’administratif en hébreu et savoir que chaque année a été vérifiée ? C’est exactement mon travail, et la vérification de départ ne vous coûte rien."
         ]
       },
       {
@@ -181,7 +206,28 @@ export const frenchResourcePages: FrenchResourcePage[] = [
       },
       {
         question: "Combien d’années peut-on vérifier ?",
-        answer: "Certaines situations permettent de vérifier plusieurs années précédentes. Les années réellement pertinentes doivent être confirmées selon le dossier."
+        answer:
+          "Plusieurs années en arrière peuvent être vérifiées, dans la limite des délais légaux. Dites-moi les années où vous étiez salarié en Israël et où vous avez payé de l’impôt, et je vous dirai lesquelles valent le coup."
+      },
+      {
+        question: "Combien coûte la vérification ?",
+        answer:
+          "La vérification est gratuite et sans engagement. Si vous êtes remboursé, les honoraires sont de 15 % + TVA du montant remboursé : par exemple, 5 000 ₪ remboursés = 885 ₪ d’honoraires TTC, il vous reste 4 115 ₪. Aucun frais d’ouverture, aucun minimum, et si aucun remboursement n’est obtenu, vous ne payez rien."
+      },
+      {
+        question: "Je n’ai pas mes tofes 106, c’est bloquant ?",
+        answer:
+          "Non, c’est fréquent. Le tofes 106 est le récapitulatif annuel que votre employeur doit vous remettre ; il peut être redemandé, même pour d’anciennes années, ou retrouvé dans votre espace personnel sur le site de mas hachnassa. Si vous bloquez, je vous explique la marche à suivre."
+      },
+      {
+        question: "Combien vais-je récupérer ?",
+        answer:
+          "Impossible à dire sérieusement avant d’avoir vu vos tofes 106. Ce que je peux vous promettre : si le dossier ne vaut pas le coup, je vous le dirai avant que vous payiez quoi que ce soit."
+      },
+      {
+        question: "Mes documents sont-ils en sécurité ?",
+        answer:
+          "Vos documents servent uniquement à vérifier et, le cas échéant, à déposer votre demande. Ils ne sont transmis qu’à l’administration fiscale, dans le cadre du dépôt de votre demande, et ne sont jamais utilisés à d’autres fins."
       },
       {
         question: "Quels documents préparer ?",

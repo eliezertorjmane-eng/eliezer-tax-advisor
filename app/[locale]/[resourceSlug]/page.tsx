@@ -7,7 +7,7 @@ import { ResourceCard } from "@/components/ResourceCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { VideoCard } from "@/components/VideoCard";
-import { getFaqJsonLd, getWhatsAppHref, siteUrl } from "@/lib/i18n";
+import { buildWhatsAppUrl, getFaqJsonLd, getWhatsAppHref, siteUrl } from "@/lib/i18n";
 import {
   frenchResourcePages,
   frenchVideoResources,
@@ -257,12 +257,20 @@ function DetailPage({ slug }: { slug: string }) {
                 Envoyez un message avec votre situation, les documents disponibles et la démarche qui vous bloque.
               </p>
               <a
-                href={getWhatsAppHref()}
+                href={
+                  slug === "hahzar-mas-remboursement-impot-israel"
+                    ? buildWhatsAppUrl(
+                        "Bonjour Eliezer, je viens de votre site, je veux la vérification gratuite de mon ehzer mass"
+                      )
+                    : getWhatsAppHref()
+                }
                 target="_blank"
                 rel="noreferrer"
                 className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full blue-gradient px-5 text-sm font-semibold text-white shadow-glow"
               >
-                Me contacter sur WhatsApp
+                {slug === "hahzar-mas-remboursement-impot-israel"
+                  ? "Vérification gratuite sur WhatsApp"
+                  : "Me contacter sur WhatsApp"}
                 <ArrowRight size={16} aria-hidden />
               </a>
               <div className="mt-6 border-t border-line pt-5">
