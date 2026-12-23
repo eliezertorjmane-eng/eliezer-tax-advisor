@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { PageCTA } from "@/components/PageCTA";
 import { ResourceCard } from "@/components/ResourceCard";
 import { Reveal } from "@/components/Reveal";
@@ -26,7 +26,19 @@ function resourceUrl(slug: string) {
 
 function relatedCalculatorLinks(slug: string) {
   if (slug === "creation-esek-israel") {
-    return [{ href: "/fr/calculateurs/bituah-leumi-independant", label: "Calculateur Bitouah Leumi indépendant" }];
+    return [
+      { href: "/fr/calculateurs/simulateur-fiscal-independant-israel", label: "Simulateur fiscal complet indépendant 2026" },
+      { href: "/fr/calculateurs/bituah-leumi-independant", label: "Calculateur Bitouah Leumi indépendant" },
+      { href: "/fr/calculateurs/pensia-hova-independant", label: "Calculateur Pensia Hova indépendant" }
+    ];
+  }
+
+  if (slug === "declarations-fiscales-israel") {
+    return [
+      { href: "/fr/calculateurs/simulateur-fiscal-independant-israel", label: "Simulateur fiscal complet indépendant 2026" },
+      { href: "/fr/calculateurs/impot-revenu-israel", label: "Calculateur impôt sur le revenu" },
+      { href: "/fr/calculateurs/ehzer-mass", label: "Pré-diagnostic Ehzer Mass / החזר מס" }
+    ];
   }
 
   if (slug === "fiscalite-salaries-israel") {
@@ -38,7 +50,10 @@ function relatedCalculatorLinks(slug: string) {
   }
 
   if (slug === "olim-hadashim-fiscalite-israel") {
-    return [{ href: "/fr/calculateurs/ole-hadash-nekoudot-zikouy", label: "Calculateur נקודות זיכוי olé hadash" }];
+    return [
+      { href: "/fr/calculateurs/exoneration-ole-hadash-2026", label: "Calculateur d’exonération fiscale — Alyah 2026" },
+      { href: "/fr/calculateurs/ole-hadash-nekoudot-zikouy", label: "Calculateur נקודות זיכוי olé hadash" }
+    ];
   }
 
   if (slug === "hahzar-mas-remboursement-impot-israel") {
@@ -66,7 +81,7 @@ function metadataForResource(slug: string): Metadata {
         siteName: "Eliezer Torjmane",
         locale: "fr_FR",
         type: "website",
-        images: [{ url: `${siteUrl}/logo.png`, width: 512, height: 512, alt: "Eliezer Torjmane" }]
+        images: [{ url: `${siteUrl}/logo.png`, width: 200, height: 200, alt: "Eliezer Torjmane" }]
       }
     };
   }
@@ -84,7 +99,7 @@ function metadataForResource(slug: string): Metadata {
         siteName: "Eliezer Torjmane",
         locale: "fr_FR",
         type: "website",
-        images: [{ url: `${siteUrl}/logo.png`, width: 512, height: 512, alt: "Eliezer Torjmane" }]
+        images: [{ url: `${siteUrl}/logo.png`, width: 200, height: 200, alt: "Eliezer Torjmane" }]
       }
     };
   }
@@ -105,10 +120,10 @@ function metadataForResource(slug: string): Metadata {
       siteName: "Eliezer Torjmane",
       locale: "fr_FR",
       type: "article",
-      images: [{ url: `${siteUrl}/logo.png`, width: 512, height: 512, alt: "Eliezer Torjmane" }]
+      images: [{ url: `${siteUrl}/logo.png`, width: 200, height: 200, alt: "Eliezer Torjmane" }]
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: page.seoTitle,
       description: page.metaDescription,
       images: [`${siteUrl}/logo.png`]
@@ -305,7 +320,7 @@ export default async function FrenchResourceRoute({ params }: PageProps) {
   }
 
   if (resourceSlug === "remboursement-impot-ehzer-mass-israel") {
-    redirect("/fr/hahzar-mas-remboursement-impot-israel");
+    permanentRedirect("/fr/hahzar-mas-remboursement-impot-israel");
   }
 
   if (resourceSlug === "ressources") {

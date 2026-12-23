@@ -16,6 +16,8 @@ export const articles: Article[] = [
   ...v8Articles,
   {
     slug: "certificat-residence-fiscale-israel",
+    image: "/guides/certificat-residence-fiscale-israel.webp",
+    imageAlt: "Illustration d’un certificat de résidence fiscale et d’un repère de domicile en Israël",
     locale: "fr",
     type: "guide",
     category: "France-Israël",
@@ -162,6 +164,8 @@ export const articles: Article[] = [
   },
   {
     slug: "prisat-mas-shevach-israel",
+    image: "/guides/prisat-mas-shevach-israel.webp",
+    imageAlt: "Illustration d’une maison et d’un graphique d’étalement de la plus-value immobilière",
     locale: "fr",
     type: "guide",
     category: "Immobilier",
@@ -306,6 +310,8 @@ export const articles: Article[] = [
   },
   {
     slug: "revenus-locatifs-israel-masloulei-mas",
+    image: "/guides/revenus-locatifs-israel-masloulei-mas.webp",
+    imageAlt: "Illustration d’un immeuble locatif, d’une clé et de pièces de monnaie",
     locale: "fr",
     type: "guide",
     category: "Immobilier",
@@ -460,6 +466,8 @@ export const articles: Article[] = [
   },
   {
     slug: "esek-zair-israel-reforme",
+    image: "/guides/esek-zair-israel-reforme.webp",
+    imageAlt: "Illustration d’une petite boutique pour l’Esek Zair en Israël",
     locale: "fr",
     type: "guide",
     category: "Indépendants",
@@ -487,7 +495,7 @@ export const articles: Article[] = [
     priority: 4,
     heroLabel: "Guide pratique",
     relatedArticleSlugs: ["ouvrir-entreprise-israel", "choisir-esek-patur-esek-mourche-avant-ouvrir"],
-    relatedCalculatorSlugs: ["bituah-leumi-independant", "impot-revenu-israel"],
+    relatedCalculatorSlugs: ["simulateur-fiscal-independant-israel", "bituah-leumi-independant", "pensia-hova-independant", "impot-revenu-israel"],
     sources: [
       {
         label: "gov.il : annonce רשות המסים sur עסק זעיר",
@@ -613,6 +621,8 @@ export const articles: Article[] = [
   },
   {
     slug: "certificat-residence-fiscale-retraite-france-israel",
+    image: "/guides/certificat-residence-fiscale-retraite-france-israel.webp",
+    imageAlt: "Illustration d’un avion entre la France et Israël et d’un certificat de résidence fiscale",
     locale: "fr",
     type: "case-study",
     category: "France-Israël",
@@ -690,6 +700,8 @@ export const articles: Article[] = [
   },
   {
     slug: "mas-shevach-vente-appartement-israel",
+    image: "/guides/mas-shevach-vente-appartement-israel.webp",
+    imageAlt: "Illustration d’une maison vendue avec des pièces de monnaie et une clé",
     locale: "fr",
     type: "case-study",
     category: "Immobilier",
@@ -766,6 +778,8 @@ export const articles: Article[] = [
   },
   {
     slug: "revenus-locatifs-choix-massloul-mass",
+    image: "/guides/revenus-locatifs-choix-massloul-mass.webp",
+    imageAlt: "Illustration d’un immeuble et de trois parcours fiscaux pour les revenus locatifs",
     locale: "fr",
     type: "case-study",
     category: "Immobilier",
@@ -855,6 +869,8 @@ export const articles: Article[] = [
   },
   {
     slug: "mass-rehisha-meshaper-diyur",
+    image: "/guides/mass-rehisha-meshaper-diyur.webp",
+    imageAlt: "Illustration du passage d’un logement à un logement plus grand",
     locale: "fr",
     type: "guide",
     category: "Immobilier",
@@ -1042,6 +1058,8 @@ export const articles: Article[] = [
   },
   {
     slug: "nekoudot-zikouy-milouim-2026",
+    image: "/guides/nekoudot-zikouy-milouim-2026.webp",
+    imageAlt: "Illustration d’un bouclier et de points de crédit pour les réservistes",
     locale: "fr",
     type: "guide",
     category: "Actualités fiscales",
@@ -1239,6 +1257,8 @@ export const articles: Article[] = [
   },
   {
     slug: "acheter-2e-appartement-sur-plan-mass-rehisha-dira-yehida",
+    image: "/guides/acheter-2e-appartement-sur-plan-mass-rehisha-dira-yehida.webp",
+    imageAlt: "Illustration d’un immeuble en construction avec une grue",
     locale: "fr",
     type: "case-study",
     category: "Immobilier",
@@ -1325,6 +1345,8 @@ export const articles: Article[] = [
   },
   {
     slug: "nekoudot-zikouy-milouim-attestation-tsahal",
+    image: "/guides/nekoudot-zikouy-milouim-attestation-tsahal.webp",
+    imageAlt: "Illustration d’une attestation et d’un bouclier de réserviste",
     locale: "fr",
     type: "case-study",
     category: "Actualités fiscales",

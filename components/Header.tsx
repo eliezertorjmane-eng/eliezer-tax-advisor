@@ -62,8 +62,12 @@ export function Header({ locale }: HeaderProps) {
   const navItems = [
     { href: getLocalizedPath(locale), label: dictionary.nav.home },
     { href: getLocalizedPath(locale, "services"), label: dictionary.nav.services },
-    { href: getGuidesPath(locale), label: dictionary.nav.guides },
-    { href: `/${locale}/cas-reels`, label: dictionary.nav.caseStudies },
+    ...(locale === "fr"
+      ? [
+          { href: getGuidesPath(locale), label: dictionary.nav.guides },
+          { href: `/${locale}/cas-reels`, label: dictionary.nav.caseStudies }
+        ]
+      : []),
     { href: getCalculatorsPath(locale), label: dictionary.nav.calculators },
     { href: getLocalizedPath(locale, "about"), label: dictionary.nav.about },
     { href: getLocalizedPath(locale, "faq"), label: dictionary.nav.faq },

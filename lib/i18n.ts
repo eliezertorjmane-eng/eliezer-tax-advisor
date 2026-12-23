@@ -610,6 +610,8 @@ export const dictionaries = {
         "licensed tax advisor Israel",
         "tax advisory Israel",
         "tax advisor Israel",
+        "tax adviser in Israel",
+        "tax advisor in Israel",
         "business file opening Israel",
         "tax refund Israel",
         "Israeli tax declarations",
@@ -902,10 +904,33 @@ const ogLocales: Record<Locale, string> = {
   en: "en_US"
 };
 
+const pageTitles: Record<Locale, Record<PageKey, string>> = {
+  fr: {
+    home: "Conseiller fiscal agréé en Israël pour francophones | Eliezer Torjmane",
+    services: "Services — conseiller fiscal agréé en Israël | Eliezer Torjmane",
+    about: "À propos — conseiller fiscal francophone en Israël | Eliezer Torjmane",
+    faq: "FAQ fiscalité Israël — réponses d’un conseiller fiscal | Eliezer Torjmane",
+    contact: "Contact — conseiller fiscal en Israël | Eliezer Torjmane"
+  },
+  he: {
+    home: "יועץ מס מורשה בישראל | Eliezer Torjmane",
+    services: "שירותי יועץ מס מורשה בישראל | Eliezer Torjmane",
+    about: "אודות — יועץ מס מורשה בישראל | Eliezer Torjmane",
+    faq: "שאלות נפוצות במסים בישראל | Eliezer Torjmane",
+    contact: "יצירת קשר — יועץ מס מורשה בישראל | Eliezer Torjmane"
+  },
+  en: {
+    home: "Tax advisor in Israel | Eliezer Torjmane, licensed tax adviser",
+    services: "Tax services in Israel — licensed tax advisor | Eliezer Torjmane",
+    about: "About — licensed tax advisor in Israel | Eliezer Torjmane",
+    faq: "Israel tax FAQ — answers from a tax advisor | Eliezer Torjmane",
+    contact: "Contact a tax advisor in Israel | Eliezer Torjmane"
+  }
+};
+
 export function pageMetadata(locale: Locale, page: PageKey): Metadata {
   const dictionary = getDictionary(locale);
-  const labels = dictionary.nav;
-  const pageTitle = page === "home" ? dictionary.meta.title : `${labels[page]} | ${dictionary.common.brand}`;
+  const pageTitle = pageTitles[locale][page];
   const descriptions: Record<PageKey, string> = {
     home: dictionary.meta.description,
     services: dictionary.services.lead,
@@ -918,7 +943,8 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
   const languages = {
     fr: getPageUrl("fr", page),
     he: getPageUrl("he", page),
-    en: getPageUrl("en", page)
+    en: getPageUrl("en", page),
+    "x-default": getPageUrl("fr", page)
   };
 
   return {
@@ -939,14 +965,14 @@ export function pageMetadata(locale: Locale, page: PageKey): Metadata {
       images: [
         {
           url: `${siteUrl}/logo.png`,
-          width: 512,
-          height: 512,
+          width: 200,
+          height: 200,
           alt: dictionary.common.brand
         }
       ]
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: pageTitle,
       description,
       images: [`${siteUrl}/logo.png`]
@@ -964,8 +990,19 @@ export function getProfessionalServiceJsonLd(locale: Locale) {
     alternateName: "Eliezer Torjmane Tax Advisor",
     url: getPageUrl(locale),
     logo: `${siteUrl}/logo.png`,
-    image: `${siteUrl}/eliezer-profile.jpg`,
-    description: "Licensed tax advisor in Israel providing tax advisory support in French, Hebrew and English.",
+    image: `${siteUrl}/eliezer-profile.webp`,
+    description: getDictionary(locale).meta.description,
+    founder: {
+      "@type": "Person",
+      name: "Eliezer Torjmane",
+      jobTitle:
+        locale === "fr"
+          ? "Conseiller fiscal agréé en Israël"
+          : locale === "he"
+            ? "יועץ מס מורשה בישראל"
+            : "Licensed tax advisor in Israel",
+      url: getPageUrl(locale, "about")
+    },
     telephone: contact.phoneInternational,
     email: contact.email,
     sameAs: [contact.instagramHref],

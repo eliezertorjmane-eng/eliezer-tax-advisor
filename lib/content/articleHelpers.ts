@@ -11,7 +11,6 @@ export const guideCategoryTabs = [
   "Entrepreneurs",
   "Indépendants",
   "Olim Hadashim",
-  "Olim hadashim",
   "France-Israël",
   "Salariés",
   "Actualités fiscales"
@@ -119,6 +118,14 @@ export function formatArticleDate(value: string, locale: Locale = "fr") {
 
 export function getRelatedCalculatorLinks(article: Article) {
   const calculatorLinks: Record<string, { href: string; label: string }> = {
+    "simulateur-fiscal-independant-israel": {
+      href: "/fr/calculateurs/simulateur-fiscal-independant-israel",
+      label: "Simulateur fiscal complet indépendant 2026"
+    },
+    "pensia-hova-independant": {
+      href: "/fr/calculateurs/pensia-hova-independant",
+      label: "Calculateur Pensia Hova indépendant"
+    },
     "exoneration-ole-hadash-2026": { href: "/fr/calculateurs/exoneration-ole-hadash-2026", label: "Calculateur exonération Olé Hadash 2026–2030" },
     "ehzer-mass": { href: "/fr/calculateurs/ehzer-mass", label: "Pré-diagnostic Ehzer Mass / החזר מס" },
     "bituah-leumi-independant": {
@@ -150,7 +157,7 @@ export function getRelatedCalculatorLinks(article: Article) {
 
 export function articleMetadata(article: Article): Metadata {
   const url = getArticleUrl(article);
-  const image = `${siteUrl}/logo.png`;
+  const image = getArticleImageUrl(article);
 
   return {
     title: article.seoTitle,
@@ -169,7 +176,7 @@ export function articleMetadata(article: Article): Metadata {
       siteName: "Eliezer Torjmane",
       locale: localeToOgLocale[article.locale],
       type: article.type === "case-study" ? "article" : "article",
-      images: [{ url: image, width: 200, height: 200, alt: "Eliezer Torjmane" }]
+      images: [{ url: image, width: 1200, height: 675, alt: article.imageAlt ?? article.title }]
     },
     twitter: {
       card: "summary_large_image",

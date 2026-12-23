@@ -19,6 +19,7 @@ import {
   pageMetadata,
   type Locale
 } from "@/lib/i18n";
+import { frenchCalculators, getFrenchCalculatorPath } from "@/lib/calculators";
 import { frenchVideoResources, resourceIndexCards } from "@/lib/resources";
 
 type PageProps = {
@@ -174,6 +175,66 @@ export default async function HomePage({ params }: PageProps) {
                 </div>
               </div>
             </Reveal>
+          </div>
+        </section>
+      ) : null}
+
+
+      {locale === "fr" ? (
+        <section
+          className="relative overflow-hidden border-y border-line py-16 sm:py-20"
+          style={{
+            background:
+              "radial-gradient(circle at 12% 0%, rgba(125, 220, 255, 0.45), transparent 26rem), radial-gradient(circle at 88% 18%, rgba(79, 175, 209, 0.28), transparent 24rem), linear-gradient(135deg, #ffffff 0%, #e5f8ff 48%, #f4fbfe 100%)"
+          }}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-px"
+            style={{ background: "linear-gradient(90deg, transparent, rgba(125, 220, 255, 0.9), transparent)" }}
+          />
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-3xl">
+                  <p className="text-sm font-semibold uppercase text-teal">Calculateurs fiscaux gratuits</p>
+                  <h2 className="mt-3 text-3xl font-semibold text-ink sm:text-4xl">Estimez votre situation en quelques minutes</h2>
+                  <p className="mt-5 text-base leading-8 text-slate-600">
+                    Onze outils construits pour les situations réelles des francophones en Israël : impôt, cotisations,
+                    retraite obligatoire, points de crédit et remboursement d’impôt. Estimation indicative, sans
+                    engagement.
+                  </p>
+                </div>
+                <Link
+                  href="/fr/calculateurs"
+                  className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full blue-gradient px-6 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+                >
+                  Voir les 11 calculateurs
+                </Link>
+              </div>
+            </Reveal>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {["simulateur-fiscal-independant-israel", "ehzer-mass", "salaire-brut-net-israel", "nekoudot-zikouy-enfants"]
+                .map((slug) => frenchCalculators.find((calculator) => calculator.slug === slug))
+                .filter((calculator): calculator is (typeof frenchCalculators)[number] => Boolean(calculator))
+                .map((calculator, index) => (
+                  <Reveal key={calculator.slug} delay={index * 0.04}>
+                    <Link
+                      href={getFrenchCalculatorPath(calculator.slug)}
+                      className="flex h-full flex-col rounded-md border border-white/70 bg-white/85 p-5 text-ink shadow-glow backdrop-blur transition hover:-translate-y-0.5 hover:border-sky"
+                    >
+                      <span className="inline-flex w-fit rounded-full bg-mint px-3 py-1 text-xs font-semibold text-teal">
+                        {calculator.badge}
+                      </span>
+                      <span className="mt-4 text-lg font-semibold leading-snug">{calculator.title}</span>
+                      <span className="mt-2 flex-1 text-sm leading-6 text-slate-600">{calculator.description}</span>
+                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal">
+                        Ouvrir le calculateur <ArrowRight size={16} aria-hidden />
+                      </span>
+                    </Link>
+                  </Reveal>
+                ))}
+            </div>
           </div>
         </section>
       ) : null}
