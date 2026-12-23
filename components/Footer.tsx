@@ -48,12 +48,16 @@ export function Footer({ locale }: FooterProps) {
             <Link href={getLocalizedPath(locale, "services")} className="text-slate-400 transition hover:text-white">
               {dictionary.nav.services}
             </Link>
-            <Link href={getGuidesPath(locale)} className="text-slate-400 transition hover:text-white">
-              {locale === "fr" ? "Guides fiscaux" : locale === "he" ? "מדריכי מס" : "Tax guides"}
-            </Link>
-            <Link href={getCaseStudiesPath(locale)} className="text-slate-400 transition hover:text-white">
-              {locale === "fr" ? "Cas pratiques" : locale === "he" ? "מקרים לדוגמה" : "Case studies"}
-            </Link>
+            {locale === "fr" ? (
+              <>
+                <Link href={getGuidesPath(locale)} className="text-slate-400 transition hover:text-white">
+                  Guides fiscaux
+                </Link>
+                <Link href={getCaseStudiesPath(locale)} className="text-slate-400 transition hover:text-white">
+                  Cas pratiques
+                </Link>
+              </>
+            ) : null}
             <Link href={getLocalizedPath(locale, "about")} className="text-slate-400 transition hover:text-white">
               {dictionary.nav.about}
             </Link>

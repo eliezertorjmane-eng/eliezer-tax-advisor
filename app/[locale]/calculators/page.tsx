@@ -16,7 +16,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: "מחשבוני מס בישראל | Eliezer Torjmane",
       description: "מחשבוני מס בישראל: החזר מס, ביטוח לאומי לעצמאים, נקודות זיכוי, ברוטו נטו ומס הכנסה.",
-      alternates: { canonical: `${siteUrl}/he/calculators` }
+      alternates: {
+        canonical: `${siteUrl}/he/calculators`,
+        languages: {
+          fr: `${siteUrl}/fr/calculateurs`,
+          he: `${siteUrl}/he/calculators`,
+          en: `${siteUrl}/en/calculators`,
+          "x-default": `${siteUrl}/fr/calculateurs`
+        }
+      },
+      openGraph: {
+        title: "מחשבוני מס בישראל | Eliezer Torjmane",
+        description: "מחשבוני מס בישראל: החזר מס, ביטוח לאומי לעצמאים, נקודות זיכוי, ברוטו נטו ומס הכנסה.",
+        url: `${siteUrl}/he/calculators`,
+        siteName: "Eliezer Torjmane",
+        locale: "he_IL",
+        images: [{ url: `${siteUrl}/logo.png`, width: 200, height: 200, alt: "Eliezer Torjmane" }],
+        type: "website"
+      }
     };
   }
 
@@ -24,7 +41,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: "Tax calculators in Israel | Eliezer Torjmane",
       description: "Tax calculators in Israel: refund pre-check, Bitouah Leumi, credit points, gross to net and income tax.",
-      alternates: { canonical: `${siteUrl}/en/calculators` }
+      alternates: {
+        canonical: `${siteUrl}/en/calculators`,
+        languages: {
+          fr: `${siteUrl}/fr/calculateurs`,
+          he: `${siteUrl}/he/calculators`,
+          en: `${siteUrl}/en/calculators`,
+          "x-default": `${siteUrl}/fr/calculateurs`
+        }
+      },
+      openGraph: {
+        title: "Tax calculators in Israel | Eliezer Torjmane",
+        description: "Tax calculators in Israel: refund pre-check, Bitouah Leumi, credit points, gross to net and income tax.",
+        url: `${siteUrl}/en/calculators`,
+        siteName: "Eliezer Torjmane",
+        locale: "en_US",
+        images: [{ url: `${siteUrl}/logo.png`, width: 200, height: 200, alt: "Eliezer Torjmane" }],
+        type: "website"
+      }
     };
   }
 

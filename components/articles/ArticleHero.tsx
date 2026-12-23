@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Article } from "@/lib/content/articleTypes";
 import { ArticleMeta } from "@/components/articles/ArticleMeta";
 import { ArticleTag } from "@/components/articles/ArticleTag";
@@ -19,6 +20,18 @@ export function ArticleHero({ article }: ArticleHeroProps) {
           {article.title}
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">{article.description}</p>
+        {article.image ? (
+          <div className="mt-8 overflow-hidden rounded-md border border-line bg-white shadow-soft">
+            <Image
+              src={article.image}
+              alt={article.imageAlt ?? article.title}
+              width={1200}
+              height={675}
+              priority
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+        ) : null}
         <div className="mt-7">
           <ArticleMeta article={article} />
         </div>

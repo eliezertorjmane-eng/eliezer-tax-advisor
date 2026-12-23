@@ -33,7 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "נקודות זיכוי עולה חדש"
     ],
     alternates: {
-      canonical: `${siteUrl}/fr/calculateurs`
+      canonical: `${siteUrl}/fr/calculateurs`,
+      languages: {
+        fr: `${siteUrl}/fr/calculateurs`,
+        he: `${siteUrl}/he/calculators`,
+        en: `${siteUrl}/en/calculators`,
+        "x-default": `${siteUrl}/fr/calculateurs`
+      }
     },
     openGraph: {
       title: "Calculateurs fiscaux en Israël | Eliezer Torjmane",

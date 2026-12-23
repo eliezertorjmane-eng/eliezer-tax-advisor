@@ -14,6 +14,8 @@ const v8Publication = {
 export const v8Articles: Article[] = [
   {
     slug: "declaration-fiscale-israel",
+    image: "/guides/declaration-fiscale-israel.webp",
+    imageAlt: "Illustration d’une déclaration fiscale et d’une calculatrice",
     locale: "fr",
     type: "guide",
     category: "Déclarations fiscales",
@@ -286,6 +288,8 @@ export const v8Articles: Article[] = [
   },
   {
     slug: "reforme-fiscale-olim-hadashim-2026",
+    image: "/guides/reforme-fiscale-olim-hadashim-2026.webp",
+    imageAlt: "Illustration d’un avion, d’un soleil levant et d’une maison pour les Olim Hadashim",
     locale: "fr",
     type: "guide",
     category: "Olim Hadashim",
@@ -568,6 +572,8 @@ export const v8Articles: Article[] = [
   },
   {
     slug: "ouvrir-entreprise-israel",
+    image: "/guides/ouvrir-entreprise-israel.webp",
+    imageAlt: "Illustration d’une boutique qui ouvre en Israël",
     locale: "fr",
     type: "guide",
     category: "Entrepreneurs",
@@ -615,7 +621,7 @@ export const v8Articles: Article[] = [
       "reforme-fiscale-olim-hadashim-2026",
       "revenus-locatifs-israel-masloulei-mas"
     ],
-    relatedCalculatorSlugs: ["bituah-leumi-independant", "impot-revenu-israel"],
+    relatedCalculatorSlugs: ["simulateur-fiscal-independant-israel", "bituah-leumi-independant", "pensia-hova-independant", "impot-revenu-israel"],
     sources: [
       {
         label: "Israel Tax Authority - online opening of an Esek Patur file",
@@ -816,6 +822,8 @@ export const v8Articles: Article[] = [
   },
   {
     slug: "salarie-revenus-france-declaration-fiscale-israel",
+    image: "/guides/salarie-revenus-france-declaration-fiscale-israel.webp",
+    imageAlt: "Illustration d’une mallette de salarié, d’un avion et d’une déclaration fiscale",
     locale: "fr",
     type: "case-study",
     category: "Déclarations fiscales",
@@ -921,6 +929,8 @@ export const v8Articles: Article[] = [
   },
   {
     slug: "choisir-esek-patur-esek-mourche-avant-ouvrir",
+    image: "/guides/choisir-esek-patur-esek-mourche-avant-ouvrir.webp",
+    imageAlt: "Illustration d’une balance entre deux statuts d’indépendant en Israël",
     locale: "fr",
     type: "case-study",
     category: "Entrepreneurs",
@@ -948,7 +958,7 @@ export const v8Articles: Article[] = [
     priority: 17,
     heroLabel: "Cas pratique anonymisé",
     relatedArticleSlugs: ["ouvrir-entreprise-israel", "esek-zair-israel-reforme", "declaration-fiscale-israel"],
-    relatedCalculatorSlugs: ["bituah-leumi-independant", "impot-revenu-israel"],
+    relatedCalculatorSlugs: ["simulateur-fiscal-independant-israel", "bituah-leumi-independant", "pensia-hova-independant", "impot-revenu-israel"],
     sources: [
       {
         label: "Israel Tax Authority - online opening of an Esek Patur file",
@@ -1029,6 +1039,8 @@ export const v8Articles: Article[] = [
   },
   {
     slug: "oleh-hadash-reforme-fiscale-2026-revenus-israel",
+    image: "/guides/oleh-hadash-reforme-fiscale-2026-revenus-israel.webp",
+    imageAlt: "Illustration d’un avion et d’un document fiscal pour un Oleh Hadash",
     locale: "fr",
     type: "case-study",
     category: "Olim Hadashim",

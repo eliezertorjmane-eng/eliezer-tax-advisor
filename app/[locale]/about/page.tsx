@@ -75,10 +75,10 @@ export default async function AboutPage({ params }: PageProps) {
               <figure className="mx-auto w-full max-w-[740px]">
                 <div className="overflow-hidden rounded-2xl border border-sky/25 bg-white p-2 shadow-glow">
                   <Image
-                    src="/eliezer-profile.jpg"
+                    src="/eliezer-profile.webp"
                     alt={about.profileAlt}
-                    width={1200}
-                    height={675}
+                    width={900}
+                    height={599}
                     className="h-auto w-full rounded-xl"
                     priority
                   />
