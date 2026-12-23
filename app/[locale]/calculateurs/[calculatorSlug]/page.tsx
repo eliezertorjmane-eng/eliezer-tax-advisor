@@ -19,9 +19,9 @@ const metaBySlug: Record<FrenchCalculatorSlug, { title: string; description: str
     keywords: ["calculateur exonération Olé Hadash", "Olim Hadashim 2026", "פטור ממס", "Mass Hachnassa Israël"]
   },
   "simulateur-fiscal-independant-israel": {
-    title: "Simulateur fiscal indépendant Israël 2026 | Impôt, Bitouah Leumi, pension",
-    description: "Estimez ensemble le Mass Hachnassa, les cotisations Bitouah Leumi et la Pensia Hova d’un indépendant en Israël en 2026.",
-    keywords: ["simulateur fiscal indépendant Israël 2026", "Esek Zair", "Bitouah Leumi indépendant", "Pensia Hova"]
+    title: "Simulateur impôt Israël 2026 — indépendant : Mass Hachnassa, Bitouah Leumi, pension",
+    description: "Simulateur fiscal indépendant Israël 2026 : estimez ensemble l’impôt sur le revenu, les cotisations Bitouah Leumi, la Pensia Hova et le revenu disponible.",
+    keywords: ["simulateur impôt israël", "simulateur fiscal indépendant Israël 2026", "Esek Zair", "Bitouah Leumi indépendant", "Pensia Hova"]
   },
   "pensia-hova-independant": {
     title: "Calculateur Pensia Hova indépendant 2026 | Pension obligatoire Israël",
@@ -91,7 +91,9 @@ const relatedContentByCalculator: Partial<Record<FrenchCalculatorSlug, Array<{ h
     { href: "/fr/calculateurs/bituah-leumi-independant", label: "Bitouah Leumi indépendant", text: "Vérifier les cotisations sociales et leur coordination avec le salaire." },
     { href: "/fr/calculateurs/pensia-hova-independant", label: "Pensia Hova indépendant", text: "Examiner l’obligation de retraite et les versements déjà effectués." },
     { href: "/fr/calculateurs/ole-hadash-nekoudot-zikouy", label: "Points Nekoudot Zikouy olé hadash", text: "Les crédits olé sont distincts de l’exonération de revenus." },
-    { href: "/fr/calculateurs/exoneration-ole-hadash-2026", label: "Exonération Olé Hadash 2026", text: "Vérifier les revenus professionnels potentiellement éligibles." }
+    { href: "/fr/calculateurs/exoneration-ole-hadash-2026", label: "Exonération Olé Hadash 2026", text: "Vérifier les revenus professionnels potentiellement éligibles." },
+    { href: "/fr/guides/ouvrir-entreprise-israel", label: "Ouvrir une entreprise en Israël", text: "Comparer Esek Patur, Esek Mourche, Esek Zair et société avant de facturer." },
+    { href: "/fr/hahzar-mas-remboursement-impot-israel", label: "Lire la page Ehzer Mass", text: "Vous étiez salarié avant ou en parallèle ? Un ehzer mass peut parfois être vérifié, sans garantie de remboursement." }
   ],
   "exoneration-ole-hadash-2026": [
     { href: "/fr/guides/reforme-fiscale-olim-hadashim-2026", label: "Guide de la réforme Olim Hadashim 2026", text: "Conditions, revenus couverts et démarches administratives." },
@@ -501,6 +503,182 @@ function RentalIncomeSeoContent() {
   );
 }
 
+const simulatorFaq = [
+  {
+    question: "Quelle est la différence entre Esek Patur, Esek Mourche et Esek Zair ?",
+    answer:
+      "Esek Patur et Esek Mourche relèvent de la TVA : le premier ne facture généralement pas de TVA sous le plafond applicable, le second la facture et la déclare. Esek Zair est un régime distinct, côté impôt sur le revenu, avec un forfait de dépenses de 30 % sous conditions et un plafond de chiffre d’affaires de 122 833 ₪ en 2026. Ce simulateur compare le régime classique et Esek Zair ; il ne détermine pas votre statut TVA."
+  },
+  {
+    question: "À quelle fréquence un indépendant paie-t-il ses acomptes ?",
+    answer:
+      "En pratique, les acomptes de Mass Hachnassa et les cotisations Bitouah Leumi sont généralement versés par échéances régulières dans l’année, puis régularisés après la déclaration annuelle. La périodicité et les montants exacts dépendent de votre dossier auprès de chaque administration : ce simulateur estime un total annuel, pas un échéancier."
+  },
+  {
+    question: "Le simulateur tient-il compte d’un salaire en parallèle de l’activité ?",
+    answer:
+      "Oui, vous pouvez indiquer un salaire mensuel et le nombre de mois concernés : l’impôt est alors estimé sur l’ensemble des revenus. En revanche, un salaire variable, plusieurs employeurs ou moins de douze mois de salaire suspendent l’estimation Bitouah Leumi, qui exige une coordination mois par mois."
+  },
+  {
+    question: "Je suis olé hadash : mes avantages sont-ils intégrés ?",
+    answer:
+      "Les points de crédit olé hadash peuvent être estimés à partir de votre date d’alyah, et l’exonération 2026 sur certains revenus professionnels est examinée de façon conditionnelle. Si les conditions ne sont pas clairement remplies, le simulateur signale une vérification au lieu d’appliquer un avantage incertain."
+  },
+  {
+    question: "Pourquoi le revenu disponible n’est-il pas simplement le bénéfice moins l’impôt ?",
+    answer:
+      "Parce qu’un indépendant paie aussi ses cotisations Bitouah Leumi (assurance nationale et santé) et doit déposer sa Pensia Hova, sa pension obligatoire. Le simulateur retranche ces trois postes du bénéfice pour donner une image plus réaliste de ce qui reste."
+  },
+  {
+    question: "Ce simulateur remplace-t-il un conseiller fiscal ?",
+    answer:
+      "Non. Il donne une estimation indicative à partir des informations saisies et des constantes 2026. Il ne vérifie ni votre éligibilité complète à Esek Zair, ni vos déductions personnelles, ni votre situation familiale particulière. Pour un dossier réel, une analyse personnalisée reste nécessaire."
+  }
+];
+
+function getSimulatorFaqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: simulatorFaq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
+  };
+}
+
+function SimulatorSeoContent() {
+  return (
+    <section className="bg-white px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="grid gap-5">
+          <article className="rounded-md border border-line bg-white p-6 shadow-soft">
+            <p className="text-base leading-8 text-slate-600">
+              Combien reste-t-il réellement à un indépendant en Israël après l’impôt, les cotisations sociales et la
+              retraite obligatoire ? Ce simulateur fiscal 2026 rassemble les trois postes que les indépendants paient
+              séparément — Mass Hachnassa, Bitouah Leumi et Pensia Hova — pour estimer le revenu professionnel
+              disponible, en régime classique comme en Esek Zair (עסק זעיר).
+            </p>
+          </article>
+
+          <article className="rounded-md border border-line bg-white p-6 shadow-soft">
+            <h2 className="text-2xl font-semibold text-ink">Comment le simulateur calcule-t-il ?</h2>
+            <div className="mt-5 grid gap-4">
+              <div>
+                <h3 className="text-lg font-semibold text-ink">1. Le revenu de l’activité</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  En régime classique, le point de départ est votre bénéfice annuel, c’est-à-dire le chiffre d’affaires
+                  moins les dépenses de l’activité. En Esek Zair, le simulateur applique le forfait de 30 % de
+                  dépenses : le revenu retenu est 70 % du chiffre d’affaires, dans la limite du plafond 2026 de
+                  122 833 ₪. Un salaire éventuel en parallèle s’ajoute au revenu de l’activité.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-ink">2. Le Bitouah Leumi (ביטוח לאומי)</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  Les cotisations d’assurance nationale et de santé sont estimées selon votre bénéfice, vos heures
+                  hebdomadaires d’activité et un salaire éventuel, avec les taux réduits puis normaux de 2026. En
+                  régime classique, la part déductible des cotisations (52 % de la part assurance nationale) est
+                  ensuite retranchée du revenu imposable, comme le prévoit le calcul réel.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-ink">3. Le Mass Hachnassa (מס הכנסה)</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  L’impôt sur le revenu est calculé selon les tranches 2026 du revenu du travail, puis réduit par vos
+                  Nekoudot Zikouy : points de base du résident (2,25 ou 2,75), points enfants selon le profil parent
+                  standard et, le cas échéant, points olé hadash selon la date d’alyah. Un point vaut 242 ₪ par mois
+                  en 2026, soit 2 904 ₪ par an.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-ink">4. La Pensia Hova et le revenu disponible</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  En régime classique, l’obligation de pension est estimée selon le bénéfice, l’âge, la date de
+                  première immatriculation et les versements déjà effectués, y compris via un salaire. Le revenu
+                  disponible affiché est le bénéfice moins l’impôt estimé, moins les cotisations Bitouah Leumi, moins
+                  le reste de pension à déposer.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article className="rounded-md border border-line bg-white p-6 shadow-soft">
+            <h2 className="text-2xl font-semibold text-ink">Exemple : 120 000 ₪ de bénéfice annuel</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Prenons un indépendant résident israélien toute l’année, en régime classique, sans enfant, sans salaire
+              en parallèle, avec 120 000 ₪ de bénéfice annuel et aucun versement pension encore effectué. Le
+              simulateur estime environ 11 406 ₪ de cotisations Bitouah Leumi sur l’année (environ 951 ₪ par mois),
+              un revenu imposable d’environ 116 262 ₪ après la déduction des cotisations, un impôt d’environ
+              12 912 ₪ avant crédits, réduit à environ 6 378 ₪ après les 2,25 points de base (6 534 ₪), et une
+              Pensia Hova d’environ 8 368 ₪ à déposer. Il resterait donc environ 93 848 ₪ de revenu disponible sur
+              l’année. Ces chiffres sont ceux de l’outil pour cette situation précise ; les vôtres dépendent de vos
+              paramètres.
+            </p>
+          </article>
+
+          <article className="rounded-md border border-line bg-white p-6 shadow-soft">
+            <h2 className="text-2xl font-semibold text-ink">Ce que ce simulateur ne prend pas en compte</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Il ne détermine pas votre statut TVA (Esek Patur ou Esek Mourche), ne vérifie pas votre éligibilité
+              complète à Esek Zair, et n’intègre ni l’impôt additionnel au-delà du seuil 2026 du Mass Yessef
+              (721 560 ₪), ni l’optimisation des déductions sur les versements pension, ni les situations familiales
+              particulières (parent isolé, garde partagée), ni une résidence fiscale sur une partie de l’année
+              seulement. Quand un cas sort de son cadre, il le signale et suspend le poste concerné plutôt que
+              d’afficher un chiffre incertain. Le résultat reste une estimation indicative, pas un avis fiscal ni un
+              montant garanti.
+            </p>
+          </article>
+
+          <article className="rounded-md border border-line bg-white p-6 shadow-soft">
+            <h2 className="text-2xl font-semibold text-ink">Sources et paramètres 2026</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Les constantes utilisées sont celles de l’année fiscale 2026 : tranches d’impôt du revenu du travail,
+              valeur du point de crédit (242 ₪ par mois), taux et seuils Bitouah Leumi, plafond Esek Zair de
+              122 833 ₪. Elles sont alignées sur les publications de la רשות המסים (Autorité fiscale) et du
+              Bitouah Leumi, et doivent être revérifiées chaque année.
+            </p>
+          </article>
+
+          <article className="rounded-md border border-line bg-white p-6 shadow-soft">
+            <h2 className="text-2xl font-semibold text-ink">Questions fréquentes</h2>
+            <div className="mt-5 grid gap-3">
+              {simulatorFaq.map((item) => (
+                <details key={item.question} className="group rounded-md border border-line bg-paper p-4">
+                  <summary className="cursor-pointer text-sm font-semibold leading-6 text-ink">{item.question}</summary>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </article>
+        </div>
+
+        <aside className="rounded-md border border-sky/25 bg-mint p-5 shadow-glow lg:sticky lg:top-28">
+          <h2 className="text-xl font-semibold text-ink">Votre simulation mérite une vérification ?</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-700">
+            Régime, acomptes, cotisations, pension : Eliezer peut vérifier votre situation réelle et les choix qui
+            changent le résultat.
+          </p>
+          <a
+            href={buildWhatsAppUrl(
+              "Bonjour Eliezer, je viens d’utiliser le simulateur fiscal indépendant 2026 et je souhaite faire vérifier ma situation."
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full blue-gradient px-5 text-sm font-semibold text-white shadow-glow"
+          >
+            Faire vérifier ma simulation
+          </a>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
 export function generateStaticParams() {
   return frenchCalculatorSlugs.map((calculatorSlug) => ({ locale: "fr", calculatorSlug }));
 }
@@ -566,6 +744,8 @@ export default async function FrenchCalculatorPage({ params }: PageProps) {
       {slug === "pensia-hova-independant" ? <section className="bg-white px-5 py-10 sm:px-6 lg:px-8"><div className="mx-auto max-w-6xl"><h2 className="text-2xl font-semibold text-ink">Pensia Hova : questions pratiques</h2><div className="mt-6 divide-y divide-line">{pensiaHovaFaq.map((item) => <details key={item.question} className="py-4"><summary className="cursor-pointer font-semibold leading-7 text-ink">{item.question}</summary><p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{item.answer}</p></details>)}</div></div></section> : null}
       {bituahFaqJsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bituahFaqJsonLd).replace(/</g, "\\u003c") }} /> : null}
       {slug === "bituah-leumi-independant" ? <BituahLeumiSeoContent /> : null}
+      {slug === "simulateur-fiscal-independant-israel" ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getSimulatorFaqJsonLd()).replace(/</g, "\\u003c") }} /> : null}
+      {slug === "simulateur-fiscal-independant-israel" ? <SimulatorSeoContent /> : null}
       {slug === "impot-revenus-locatifs-israel" ? <RentalIncomeSeoContent /> : null}
       {slug === "nekoudot-zikouy-enfants" ? <ChildCreditSeoContent /> : null}
       {relatedContent.length > 0 ? (
